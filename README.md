@@ -8,6 +8,7 @@
     <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.3-0175C2?logo=dart&logoColor=white" />
     <img alt="Tests" src="https://img.shields.io/badge/tests-46%20passed-2E7D32" />
     <img alt="License" src="https://img.shields.io/badge/license-GPL--3.0-black" />
+    <a href="https://github.com/wugeng20/OpenTime/releases/latest"><img alt="GitHub Release" src="https://img.shields.io/github/v/release/wugeng20/OpenTime?sort=semver&logo=github" /></a>
   </p>
   <p>
     <a href="#下载安装">下载</a> ·
@@ -24,17 +25,19 @@ OpenTime 采用 **C · 双时 DUAL** 设计：本地时间与 UTC+0 并排显示
 
 > 切换 UTC+0 只会切换 OpenTime 的主时钟，**不会修改系统时间**。
 
+> 📦 **下载：** [GitHub Releases · v1.4.4](https://github.com/wugeng20/OpenTime/releases/tag/v1.4.4)。仓库只保留源码、资源与文档，不提交 `dist/` 构建产物。
+
 ## 1.4.4 更新
 
 - **文案减法**：移除时钟、城市和标准时间详情里的解释性注释，以及「点按卡片打开详情」等重复操作提示；保留状态、数据来源和操作所必需的说明。
-- **项目整理**：移除概念稿、临时构建目录、缓存、IDE 文件，以及旧版交付物和未引用截图。截图库精简为 16 张，项目目录由约 4.4 GB 降到约 **129 MB**。
-- **重建交付**：Windows x64 与 Android（arm64-v8a / armeabi-v7a / x86_64）已重新构建，版本 **1.4.4+10**。
+- **项目整理**：移除概念稿、临时构建目录、缓存、IDE 文件，以及旧版交付物和未引用截图。截图库精简为 16 张，仓库当前版本约 **18.9 MB**；`dist/` 已从 Git 索引移除并加入 `.gitignore`。
+- **Releases 发布**：Windows x64 与 Android（arm64-v8a / armeabi-v7a / x86_64）已重新构建，版本 **1.4.4+10**，编译产物统一由 [GitHub Releases](https://github.com/wugeng20/OpenTime/releases/tag/v1.4.4) 托管。
 
 ## 下载安装
 
 ### Windows x64
 
-**[下载 OpenTime-Windows-x64-v1.4.4.zip](dist/OpenTime-Windows-x64-v1.4.4.zip)** · 23,758,941 字节 · 18 个文件
+[下载 OpenTime-Windows-x64-v1.4.4.zip](https://github.com/wugeng20/OpenTime/releases/download/v1.4.4/OpenTime-Windows-x64-v1.4.4.zip) · 23,758,941 字节 · 18 个文件
 
 完整解压后双击 `OpenTime.exe`。需要 Windows 10/11 x64；请保持目录完整，不要只移动 exe。构建没有代码签名，首次运行可能看到 SmartScreen 提示。
 
@@ -42,9 +45,9 @@ OpenTime 采用 **C · 双时 DUAL** 设计：本地时间与 UTC+0 并排显示
 
 | 架构 | 下载 | 大小 | 适用 |
 | --- | --- | ---: | --- |
-| **arm64-v8a** | [OpenTime-Android-v1.4.4-arm64-v8a.apk](dist/OpenTime-Android-v1.4.4-arm64-v8a.apk) | 31.4 MB | 大多数现代手机 |
-| armeabi-v7a | [OpenTime-Android-v1.4.4-armeabi-v7a.apk](dist/OpenTime-Android-v1.4.4-armeabi-v7a.apk) | 28.7 MB | 较旧的 32 位 ARM 设备 |
-| x86_64 | [OpenTime-Android-v1.4.4-x86_64.apk](dist/OpenTime-Android-v1.4.4-x86_64.apk) | 32.6 MB | x86_64 模拟器 / 设备 |
+| **arm64-v8a** | [OpenTime-Android-v1.4.4-arm64-v8a.apk](https://github.com/wugeng20/OpenTime/releases/download/v1.4.4/OpenTime-Android-v1.4.4-arm64-v8a.apk) | 31.4 MB | 大多数现代手机 |
+| armeabi-v7a | [OpenTime-Android-v1.4.4-armeabi-v7a.apk](https://github.com/wugeng20/OpenTime/releases/download/v1.4.4/OpenTime-Android-v1.4.4-armeabi-v7a.apk) | 28.7 MB | 较旧的 32 位 ARM 设备 |
+| x86_64 | [OpenTime-Android-v1.4.4-x86_64.apk](https://github.com/wugeng20/OpenTime/releases/download/v1.4.4/OpenTime-Android-v1.4.4-x86_64.apk) | 32.6 MB | x86_64 模拟器 / 设备 |
 
 - Android 7.0+，minSdk 24 / targetSdk 36，包名 `dev.opentime.opentime`。
 - 三份 APK 均为 `versionName=1.4.4`，`versionCode` 依次为 2010 / 1010 / 4010。
@@ -138,6 +141,7 @@ SHA-256：
 | Windows 构建 | `flutter build windows --release` 成功，exe 版本 1.4.4+10 |
 | Windows 烟测 | zip 解压到干净临时目录后启动成功，NTP / 定位 / 天气 / 双时时钟正常 |
 | Android 构建 | `--split-per-abi` 产出三份 APK，版本 1.4.4，`apksigner verify` 通过（v2） |
+| GitHub Release | [v1.4.4](https://github.com/wugeng20/OpenTime/releases/tag/v1.4.4) 四个附件；大小与 SHA-256 已和 Release 附件校验值核对一致 |
 
 自动化测试覆盖 NTP / HTTPS 回退、天气与定位、主题切换、底部胶囊的命中区域、日历与调休、全屏自动隐藏、App 内全屏详情秒针、应用生命周期暂停 / 恢复、360×800 窄屏、标准时间搜索与详情刷新等。
 
@@ -160,7 +164,7 @@ flutter build apk --release --split-per-abi
 - 首次构建 Android 前请先配置 JDK 21 与 Android SDK（`flutter config --jdk-dir` / `--android-sdk`）。
 - `android/gradle.properties` 保留了 `kotlin.incremental=false`，避免 Windows 跨盘 Pub 缓存的 Kotlin 2.4.20 增量缓存问题，不影响应用行为。
 - Gradle wrapper / Maven 仓库配置了腾讯云与阿里云镜像以加速下载。
-- 源码约 0.7 MB（不含交付产物与截图）；`build/`、`.dart_tool/` 等均为可重新生成的构建产物，不在仓库内。
+- 源码约 0.7 MB（不含交付产物与截图）；`build/`、`.dart_tool/`、`dist/` 等均为可重新生成的本地构建产物，不提交到仓库。
 
 ## 项目结构
 
@@ -180,8 +184,9 @@ android/       Android 工程、启动图标与 Gradle 配置
 windows/       Windows 原生 Runner 工程
 test/          core_test.dart · calendar_test.dart · widget_test.dart（46 项）
 screenshots/   16 张精选 Widget 渲染图
-dist/          v1.4.4 Windows zip 与三份按 ABI 拆分的 APK
 ```
+
+发布附件不占仓库空间：从 [GitHub Releases](https://github.com/wugeng20/OpenTime/releases/tag/v1.4.4) 下载 Windows zip 与三份 Android APK。本地构建后生成的 `dist/` 已在 `.gitignore` 中忽略。
 
 ## 隐私与资源说明
 
